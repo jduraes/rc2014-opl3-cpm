@@ -1,0 +1,15 @@
+# z88dk / CP/M
+*.COM
+*.bin
+*.o
+*.obj
+*.rel
+*.map
+*.lst
+*.ihx
+*.lk
+*.noi
+/build/
+/.vscode/
+.DS_Store
+

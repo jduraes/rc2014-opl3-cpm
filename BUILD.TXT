@@ -1,0 +1,32 @@
+CP/M OPL3 test build (z88dk)
+==============================
+
+Prereqs:
+- z88dk installed and zcc on PATH
+
+Files:
+- OPLDRV.ASM   Z80 OPL3 driver for RC2014 ports 0x60..0x63 (index/data A/B)
+- OPLDRV.H     driver header
+- OPLTEST.C    minimal test player (tone on channel 0)
+
+Build (from repository root or from cpm/):
+- From repo root:
+  zcc +cpm -SO3 -o cpm/OPLTEST.COM cpm/OPLTEST.C cpm/OPLDRV.ASM -create-app
+
+- From cpm/ dir:
+  zcc +cpm -SO3 -o OPLTEST.COM OPLTEST.C OPLDRV.ASM -create-app
+
+Notes:
+- The program uses a 50 Hz busy-wait loop for timing (no CTC required).
+- CPU assumed 7.3728 MHz; delays are conservative and can be tuned later.
+- Ports are hardcoded to 0x60..0x63 as: 0x60=index A, 0x61=data A, 0x62=index B, 0x63=data B.
+
+Run on CP/M:
+- Transfer OPLTEST.COM to your CP/M disk image or SD card.
+- On your RC2014, run: OPLTEST
+- You should hear a simple tone for about 2 seconds.
+
+Next steps:
+- After hardware validation, we will add a D00 decoder player (D00PLAY.COM).
+- The D00 player will reuse OPLDRV.* and replace the test tone with song decoding at 50 Hz.
+
