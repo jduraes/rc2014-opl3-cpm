@@ -1,0 +1,38 @@
+CP/M OPL3 build (z88dk)
+========================
+
+Prereqs:
+- z88dk installed and zcc on PATH
+
+Files:
+- cpm/OPLDRV.ASM   Z80 OPL3 driver for RC2014 ports 0x60..0x63 (index/data A/B)
+- cpm/OPLDRV.H     driver header
+- cpm/OPLTEST.C    minimal test player (tone on channel 0)
+- cpm/D00DEC.H     minimal D00 decoder API (CP/M-friendly)
+- cpm/D00DEC.C     minimal D00 decoder implementation (skeleton)
+- cpm/D00PLAY.C    D00 player using the minimal decoder
+
+Build (from repository root or from cpm/):
+- From repo root:
+  zcc +cpm -SO3 -o cpm/OPLTEST.COM cpm/OPLTEST.C cpm/OPLDRV.ASM -create-app
+  zcc +cpm -SO3 -o cpm/D00PLAY.COM cpm/D00PLAY.C cpm/D00DEC.C cpm/OPLDRV.ASM -create-app
+
+- From cpm/ dir:
+  zcc +cpm -SO3 -o OPLTEST.COM OPLTEST.C OPLDRV.ASM -create-app
+  zcc +cpm -SO3 -o D00PLAY.COM D00PLAY.C D00DEC.C OPLDRV.ASM -create-app
+
+Notes:
+- Timing uses a 50 Hz busy-wait loop (no CTC required). D00PLAY approximates
+  other header refresh rates by running multiple decode ticks per 20 ms slice.
+- CPU assumed 7.3728 MHz; OPL delays are conservative and can be tuned later.
+- Ports are hardcoded to 0x60..0x63 as: 0x60=index A, 0x61=data A, 0x62=index B, 0x63=data B.
+
+Run on CP/M:
+- Transfer OPLTEST.COM to your CP/M disk image or SD card and run OPLTEST to validate audio.
+- Transfer D00PLAY.COM and a D00 file, then run: D00PLAY FILENAME.D00
+
+Status of D00 support:
+- Initial skeleton for v2–v4 files: loads header and instruments and sets up a
+  decode loop. Pattern traversal and effects are being implemented incrementally.
+- Expect early builds to be silent or partial; we'll iterate to reach playback.
+
